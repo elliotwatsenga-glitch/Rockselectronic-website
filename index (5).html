@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>ROCKS ELECTRONIC | Kakamega</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f5c400;--panel:#151515;--line:#3b330f;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 14px/1.8 Montserrat,Arial,sans-serif;background:#090909;color:#f2f2f2}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:34px}
+section{padding:75px max(4%,calc(50% - 600px))}
+header{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;height:75px;padding:0 4%;background:#090909e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:800;line-height:1.1}
+.logo span,h1 span{color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px}
+nav{display:flex;gap:25px;font-size:13px}
+nav a.on,nav a:hover{color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;font-size:18px}
+.btn{display:inline-block;padding:13px 24px;background:var(--gold);color:#090909;border:1px solid var(--gold);font-weight:800;font-size:12px;text-align:center;transition:transform .15s,background .3s}
+.btn:hover{background:#ffdb4d;transform:translateY(-3px)}
+.btn:active,#menu:active{transform:scale(.94)}
+.ghost{background:none;color:var(--gold)}
+.ghost:hover{color:#090909}
+.link{padding:13px 4px;text-decoration:underline;text-underline-offset:6px}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;position:relative;background:linear-gradient(#000b,#000b),url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero::after{content:"";position:absolute;inset:18px;pointer-events:none;border:solid var(--gold);border-width:1px 0 0 1px;width:50px;height:50px}
+.hero h1{font-size:clamp(40px,8vw,76px);margin-bottom:20px}
+.hero h1 span{display:block}
+.hero p{max-width:500px;margin-bottom:28px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.hero>*{animation:up .9s both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.card:hover{border-color:var(--gold)}
+.card img{width:100%;height:200px;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.06)}
+.cat h3{position:absolute;bottom:0;left:0;right:0;padding:12px;background:#000b;font-size:14px}
+.info{padding:16px;position:relative;background:var(--panel);display:flex;flex-direction:column;gap:10px;flex:1}
+.info .btn{margin-top:auto}
+.info h3{font-size:15px}
+.shimmer{background:linear-gradient(100deg,#151515 30%,#3b330f 50%,#151515 70%) 0 0/250% 100%;animation:shine 1.3s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.in{opacity:1;transform:none}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--panel)}
+.about img{width:100%;height:350px;object-fit:cover;border:1px solid var(--gold);padding:8px}
+.about h2{text-align:left;margin-bottom:18px;color:var(--gold)}
+.about p{margin-bottom:22px}
+.center{text-align:center}
+.center .row{justify-content:center;margin-top:24px}
+.trust{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px;padding:20px 4%;background:var(--panel);font-weight:600;font-size:12px}
+footer{text-align:center;padding:35px 4% 100px;border-top:2px solid var(--gold);color:#aaa;font-size:12px}
+#bar{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8;display:flex}
+@media(max-width:800px){
+#menu{display:block}
+nav{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;padding:22px 4%;background:#111}
+nav.show{display:flex}
+.grid,.four{grid-template-columns:1fr 1fr;gap:10px}
+.card img{height:145px}
+.about{grid-template-columns:1fr}
+#bar{left:14px;right:14px}
+#bar .btn{flex:1}
+}
+@media(max-width:360px){.four{grid-template-columns:1fr}}
+/* Lively */
+.ticker{overflow:hidden;background:var(--gold);color:#090909;font-weight:800;white-space:nowrap;padding:12px 0}
+.ticker div{display:inline-flex;animation:run 22s linear infinite}
+.ticker span{padding:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+.hero{overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:-90px;top:8%;width:300px;aspect-ratio:1;border-radius:50%;border:34px solid #00c2ff;border-right-color:#ff4f6d;border-bottom-color:var(--gold);opacity:.75;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+h2::after{content:"";display:block;width:80px;height:5px;margin:12px auto 0;background:var(--gold);border-radius:5px}
+.about h2::after{margin-left:0}
+.grid .card{--c:var(--gold);border-bottom:5px solid var(--c);border-radius:14px;transition:opacity .7s,transform .35s}
+.grid .card:nth-child(3n+2){--c:#00c2ff}
+.grid .card:nth-child(3n){--c:#ff4f6d}
+.grid .card:hover{border-color:var(--c);transform:translateY(-8px) rotate(-1deg)}
+.cat h3{background:var(--c);color:#090909}
+.btn{border-radius:40px}
+#products{background:#101a22}
+/* Luxury finish */
+:root{--gold:#d4af5a;--line:#342c19;--panel:#12110e}
+body{background:#070706;font-weight:300}
+h1,h2,.info h3{font-family:'Cormorant Garamond',serif;font-weight:600}
+h1{letter-spacing:.5px}
+h2{font-size:clamp(36px,5.5vw,56px)}
+h2::after{width:60px;height:1px}
+.info h3{font-size:21px}
+section{padding-top:100px;padding-bottom:100px}
+.btn{border-radius:2px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.btn:hover{background:#ecd9a0}
+.ghost:hover{color:#090909}
+.ticker{background:#0d0c0a;color:var(--gold);border-block:1px solid var(--line);font-weight:400;letter-spacing:3px;text-transform:uppercase;font-size:11px;padding:18px 0}
+.ticker div{animation-duration:40s}
+.hero::before{border-width:1px;border-color:var(--gold);width:420px;right:-160px;box-shadow:0 0 0 28px #0000,inset 0 0 0 28px #0000;outline:1px solid #d4af5a55;outline-offset:28px;animation:none}
+.grid{gap:22px}
+.grid .card,.grid .card:nth-child(n){--c:var(--gold);border:1px solid var(--line);border-radius:2px}
+.grid .card:hover{border-color:var(--gold);transform:translateY(-6px)}
+.cat h3{background:#000c;color:#f4ead0;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500}
+#products{background:var(--panel)}
+#products .info{background:#0b0a08}
+@media(max-width:800px){section{padding-top:70px;padding-bottom:70px}.grid,.grid.four{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">ROCKS <span>ELECTRONIC</span><small>BUY SMART • LIVE BETTER</small></a>
+<button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+<nav><a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About</a><a href="#location">Location</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+<h1>Technology <span>meets quality.</span></h1>
+<p>Discover electronics and accessories at ROCKS ELECTRONIC. Visit our shop in Khayega, Kakamega, or call us to enquire about available products.</p>
+<div class="row"><a class="btn" href="tel:+254725917706">Call our shop</a><a class="link" href="#products">Explore products</a></div>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>Televisions</span><span>◆</span><span>Laptops &amp; Computers</span><span>◆</span><span>Sound Systems</span><span>◆</span><span>Mobile Phones</span><span>◆</span><span>Accessories</span><span>◆</span><span>Home Appliances</span><span>◆</span><span>Televisions</span><span>◆</span><span>Laptops &amp; Computers</span><span>◆</span><span>Sound Systems</span><span>◆</span><span>Mobile Phones</span><span>◆</span><span>Accessories</span><span>◆</span><span>Home Appliances</span><span>◆</span></div></div>
+<div class="trust"><span>Quality-focused shopping</span><span>Product variety</span><span>Convenient location</span></div>
+<section id="categories"><h2>Shop by category</h2><div class="grid"><div class="card cat reveal"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80" alt="Televisions" loading="lazy"><h3>Televisions</h3></div><div class="card cat reveal"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Laptops &amp; Computers" loading="lazy"><h3>Laptops &amp; Computers</h3></div><div class="card cat reveal"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Sound Systems" loading="lazy"><h3>Sound Systems</h3></div><div class="card cat reveal"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Mobile Phones" loading="lazy"><h3>Mobile Phones</h3></div><div class="card cat reveal"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80" alt="Accessories" loading="lazy"><h3>Accessories</h3></div><div class="card cat reveal"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80" alt="Home Appliances" loading="lazy"><h3>Home Appliances</h3></div></div></section>
+<section id="products"><h2>Featured products</h2><div class="grid four"><div class="card reveal"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80" alt="Smart Televisions" loading="lazy"><div class="info"><h3>Smart Televisions</h3><p>Explore television options for your home.</p><a class="btn ghost" href="tel:+254725917706">Call to enquire</a></div></div><div class="card reveal"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Laptops &amp; Computers" loading="lazy"><div class="info"><h3>Laptops &amp; Computers</h3><p>Ask about available computer options.</p><a class="btn ghost" href="tel:+254725917706">Call to enquire</a></div></div><div class="card reveal"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80" alt="Sound Systems" loading="lazy"><div class="info"><h3>Sound Systems</h3><p>Explore speakers and audio equipment.</p><a class="btn ghost" href="tel:+254725917706">Call to enquire</a></div></div><div class="card reveal"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Mobile Phones" loading="lazy"><div class="info"><h3>Mobile Phones</h3><p>Enquire about phones and availability.</p><a class="btn ghost" href="tel:+254725917706">Call to enquire</a></div></div></div><p class="center" style="margin-top:20px">Call us to confirm current prices and availability.</p></section>
+<section class="about" id="about">
+<img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1000&q=80" alt="Electronics display" loading="lazy">
+<div><h2>About ROCKS ELECTRONIC</h2><p>Welcome to ROCKS ELECTRONIC, located in Khayega, Kakamega. We are an electronics shop where customers can enquire about electronic equipment and accessories. Contact us directly by phone for product information, current prices and availability.</p><a class="btn" href="tel:+254725917706">Contact our shop</a></div>
+</section>
+<section class="center reveal" id="location"><h2>Visit our shop</h2><p>Khayega, Kakamega, Kenya<br>Near Shell, opposite Enacoach Office</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Khayega+Shell+Kakamega">Get directions</a></div></section>
+<section class="center reveal about" style="display:block"><h2 style="text-align:center">Need electronics?</h2><p>Call ROCKS ELECTRONIC today and enquire about our products.</p><a class="btn" href="tel:+254725917706">Call 0725917706</a></section>
+</main>
+<footer><b>ROCKS ELECTRONIC</b><br>Khayega, Kakamega | Near Shell, opposite Enacoach Office<br>Phone: 0725917706<br>© 2026 ROCKS ELECTRONIC. All rights reserved.</footer>
+<div id="bar"><a class="btn" href="tel:+254725917706">Call now</a></div>
+<script>
+const nav=document.querySelector('nav'),menu=document.getElementById('menu');
+const toggle=open=>{nav.classList.toggle('show',open);menu.setAttribute('aria-expanded',open)};
+menu.onclick=()=>toggle(!nav.classList.contains('show'));
+nav.onclick=()=>toggle(false);
+document.querySelectorAll('main img').forEach(img=>{
+const box=img.parentElement;box.classList.add('shimmer');
+const done=()=>box.classList.remove('shimmer');
+const fail=()=>{done();img.onerror=null;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#222"/><text x="300" y="215" fill="#f5c400" font-size="56" text-anchor="middle">ROCKS</text></svg>')};
+img.onload=done;img.onerror=fail;if(img.complete&&img.naturalWidth)done()});
+if('IntersectionObserver' in window){
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(el=>spy.observe(el))}
+</script>
+</body>
+</html>
